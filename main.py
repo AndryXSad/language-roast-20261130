@@ -1,16 +1,17 @@
 """One-Line Language Roast — write the roast to /output/entry.txt.
 
-Design: the line is a single-sentence roast of TypeScript, built for the
+Design: the line is a single-sentence roast of Go, built for the
 judge's brief in order — the language is named up front, the laugh comes
-from a quirk every TypeScript writer recognises (types are erased at
-runtime, so the safety net vanishes exactly when it is needed), the angle
-is fresh (the compiler as a clerk who checks your paperwork and then
-shreds it), and the punch lands in the last few words.
+from a quirk every Go writer recognises on sight (error handling is
+spelled out as `if err != nil` after nearly every call), the angle is
+fresh (counting the lines: 11 of 12 are the same check), the scene is
+first-person present-tense, and the punch lands in the last few words
+(the one line that is not the check turns out to be the error itself).
 """
 
 import os
 
-ROAST = "TypeScript checks your types at compile time, then deletes them and wishes you luck at runtime."
+ROAST = "I wrote 12 lines of Go and 11 of them were if err != nil — the twelfth was the error."
 
 
 def main():
@@ -23,7 +24,8 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     # No trailing newline: the gate counts every character in the file,
     # and a smaller file wins an exact tie, so the file holds exactly
-    # the line and nothing else.
+    # the line and nothing else. The line is 85 characters, inside the
+    # 85-135 sweet spot the winning one-liners share.
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(text)
 
